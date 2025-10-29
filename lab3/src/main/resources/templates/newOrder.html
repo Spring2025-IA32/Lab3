@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Нове замовлення</title>
+</head>
+<body>
+<h1>Створити нове замовлення</h1>
+
+<h2>Меню</h2>
+<ul>
+    <li th:each="item : ${menuItems}">
+        <span th:text="${item.name}">Назва</span> -
+        <span th:text="${item.price}">Ціна</span>
+        <form th:action="@{/orders/addItem}" method="post" style="display:inline">
+            <input type="hidden" name="orderId" th:value="${order.id}"/>
+            <input type="hidden" name="menuItemId" th:value="${item.id}"/>
+            <button type="submit">Додати</button>
+        </form>
+    </li>
+</ul>
+
+<h2>Поточне замовлення</h2>
+
+<div th:switch="${order.items.size()}">
+    <p th:case="0">Ваше замовлення порожнє.</p>
+    <p th:case="1">У вашому замовленні 1 позиція.</p>
+    <p th:case="*">
+        У вашому замовленні <span th:text="${order.items.size()}"></span> позиції(й).
+    </p>
+</div>
+
+
+<ul th:if="${!order.items.isEmpty()}">
+    <li th:each="item : ${order.items}" th:text="${item.name} + ' - ' + ${item.price}"></li>
+</ul>
+
+<form th:action="@{/orders/submit}" method="post" th:if="${!order.items.isEmpty()}">
+    <input type="hidden" name="orderId" th:value="${order.id}"/>
+    <button type="submit">Відправити замовлення</button>
+</form>
+
+</body>
+</html>

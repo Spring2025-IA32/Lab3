@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Меню</title>
+</head>
+<body>
+<h1>Меню</h1>
+<ul>
+    <li th:each="item : ${items}">
+        <span th:text="${item.name}">Назва</span> - <span th:text="${item.price}">Ціна</span>
+    </li>
+</ul>
+
+<h2>Додати елемент</h2>
+<form th:action="@{/menu/add}" method="post">
+    <input type="text" name="name" placeholder="Назва"/>
+    <input type="number" name="price" placeholder="Ціна" step="0.01"/>
+    <button type="submit">Додати</button>
+</form>
+</body>
+</html>
